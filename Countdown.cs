@@ -7,11 +7,17 @@ using UnityEngine.Events;
 public class Countdown : MonoBehaviour
 {
     public int seconds = 10;
+    private int initSeconds;
     
     [Header("What happens after countdown?")]
     public UnityEvent onCountdown;
 
     [SerializeField] private TextMeshProUGUI text;
+
+    private void Start()
+    {
+        initSeconds = seconds;    
+    }
 
     // Can be invoked by Unity button.
     public void StartCount()
@@ -41,6 +47,9 @@ public class Countdown : MonoBehaviour
         }
 
         onCountdown.Invoke();
+        text.text = "";
+        seconds = initSeconds;
+
         gameObject.SetActive(false);
     }
 }
